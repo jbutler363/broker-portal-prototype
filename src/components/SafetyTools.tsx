@@ -302,47 +302,215 @@ export default function SafetyTools({ prospect, onToolsComplete, onRequestQuote,
 
         {activeTab === 'analytics' && (
           <div>
-            <h3 className="text-lg font-medium text-gray-900 mb-6 flex items-center">
-              <BarChart3 className="h-5 w-5 mr-2" />
-              Advanced Safety Analytics
-            </h3>
+            <h3 className="text-2xl font-bold text-gray-900 mb-2">Advanced Safety Analytics</h3>
+            <p className="text-gray-600 mb-8">AI-powered safety insights and predictive analytics for proactive risk management.</p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-              <div className="bg-red-50 rounded-lg p-4 text-center">
-                <h4 className="text-2xl font-bold text-red-600">{analyticsInsights.riskScore}/10</h4>
-                <p className="text-sm text-red-700">Risk Score</p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+              {/* What It Is */}
+              <div className="bg-blue-50 rounded-lg border border-blue-200 p-6">
+                <h4 className="text-lg font-semibold text-blue-900 mb-4 flex items-center">
+                  <BarChart3 className="h-5 w-5 mr-2" />
+                  What It Is
+                </h4>
+                <p className="text-blue-800 mb-4">
+                  Advanced Safety Analytics is a comprehensive AI-powered platform that transforms your safety data into actionable insights. 
+                  It combines machine learning algorithms with industry best practices to provide predictive analytics, real-time monitoring, 
+                  and automated reporting capabilities.
+                </p>
+                <ul className="text-blue-800 space-y-2">
+                  <li>• AI-powered risk prediction and trend analysis</li>
+                  <li>• Real-time safety performance monitoring</li>
+                  <li>• Automated compliance reporting and alerts</li>
+                  <li>• Customizable dashboards and KPI tracking</li>
+                  <li>• Integration with existing safety management systems</li>
+                </ul>
               </div>
-              <div className="bg-orange-50 rounded-lg p-4 text-center">
-                <h4 className="text-2xl font-bold text-orange-600">{analyticsInsights.predictedClaims}</h4>
-                <p className="text-sm text-orange-700">Predicted Claims</p>
-              </div>
-              <div className="bg-green-50 rounded-lg p-4 text-center">
-                <h4 className="text-2xl font-bold text-green-600">{analyticsInsights.costReduction}</h4>
-                <p className="text-sm text-green-700">Cost Reduction</p>
+
+              {/* Who It's For */}
+              <div className="bg-green-50 rounded-lg border border-green-200 p-6">
+                <h4 className="text-lg font-semibold text-green-900 mb-4 flex items-center">
+                  <Users className="h-5 w-5 mr-2" />
+                  Who It's For
+                </h4>
+                <p className="text-green-800 mb-4">
+                  Designed for organizations committed to proactive safety management and continuous improvement in their safety programs.
+                </p>
+                <div className="space-y-3">
+                  <div className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-600 mr-2 mt-0.5" />
+                    <div>
+                      <div className="font-medium text-green-900">Safety Directors & Managers</div>
+                      <div className="text-sm text-green-700">Need comprehensive safety insights and reporting</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-600 mr-2 mt-0.5" />
+                    <div>
+                      <div className="font-medium text-green-900">Risk Management Teams</div>
+                      <div className="text-sm text-green-700">Require predictive analytics for risk mitigation</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-600 mr-2 mt-0.5" />
+                    <div>
+                      <div className="font-medium text-green-900">Executive Leadership</div>
+                      <div className="text-sm text-green-700">Want high-level safety performance visibility</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start">
+                    <CheckCircle className="h-5 w-5 text-green-600 mr-2 mt-0.5" />
+                    <div>
+                      <div className="font-medium text-green-900">Compliance Officers</div>
+                      <div className="text-sm text-green-700">Need automated compliance monitoring and reporting</div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="mb-6">
-              <h4 className="font-medium text-gray-900 mb-3">Key Risk Factors</h4>
-              <ul className="space-y-2">
-                {analyticsInsights.keyFactors.map((factor, idx) => (
-                  <li key={idx} className="flex items-start text-sm text-gray-600">
-                    <TrendingUp className="h-4 w-4 text-red-500 mt-0.5 mr-3 flex-shrink-0" />
-                    {factor}
-                  </li>
-                ))}
-              </ul>
+            {/* Benefits */}
+            <div className="bg-gray-50 rounded-lg border border-gray-200 p-6 mb-8">
+              <h4 className="text-lg font-semibold text-gray-900 mb-6 flex items-center">
+                <TrendingUp className="h-5 w-5 mr-2" />
+                Key Benefits
+              </h4>
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <div className="lg:col-span-3 flex items-center">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+                    <div className="text-center">
+                      <div className="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <BarChart3 className="h-6 w-6 text-blue-600" />
+                      </div>
+                      <h5 className="font-semibold text-gray-900 mb-2">Predictive Insights</h5>
+                      <p className="text-sm text-gray-600">Identify potential safety issues before they become incidents</p>
+                    </div>
+                    <div className="text-center">
+                      <div className="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <Clock className="h-6 w-6 text-green-600" />
+                      </div>
+                      <h5 className="font-semibold text-gray-900 mb-2">Real-Time Monitoring</h5>
+                      <p className="text-sm text-gray-600">24/7 safety performance tracking and instant alerts</p>
+                    </div>
+                    <div className="text-center">
+                      <div className="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <FileText className="h-6 w-6 text-purple-600" />
+                      </div>
+                      <h5 className="font-semibold text-gray-900 mb-2">Automated Reporting</h5>
+                      <p className="text-sm text-gray-600">Generate comprehensive reports automatically</p>
+                    </div>
+                    <div className="text-center">
+                      <div className="bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <AlertTriangle className="h-6 w-6 text-yellow-600" />
+                      </div>
+                      <h5 className="font-semibold text-gray-900 mb-2">Risk Reduction</h5>
+                      <p className="text-sm text-gray-600">Proactively address safety risks and prevent incidents</p>
+                    </div>
+                    <div className="text-center">
+                      <div className="bg-red-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <CheckCircle className="h-6 w-6 text-red-600" />
+                      </div>
+                      <h5 className="font-semibold text-gray-900 mb-2">Compliance Assurance</h5>
+                      <p className="text-sm text-gray-600">Stay ahead of regulatory requirements and standards</p>
+                    </div>
+                    <div className="text-center">
+                      <div className="bg-indigo-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <TrendingUp className="h-6 w-6 text-indigo-600" />
+                      </div>
+                      <h5 className="font-semibold text-gray-900 mb-2">Cost Savings</h5>
+                      <p className="text-sm text-gray-600">Reduce incidents, claims, and associated costs</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="lg:col-span-1 flex items-center justify-center">
+                  <div className="bg-white rounded-lg border border-gray-200 p-4 w-full max-w-xs">
+                    <div className="aspect-square rounded-lg flex items-center justify-center mb-4">
+                      <img 
+                        src="/CompScience VMS Image.png" 
+                        alt="CompScience VMS"
+                        className="w-full h-full object-contain rounded-lg"
+                      />
+                    </div>
+                    <div className="text-center">
+                      <h6 className="font-medium text-gray-900 mb-1">CompScience VMS</h6>
+                      <p className="text-xs text-gray-600 mb-2">Plug-and-Play Video Management System with AI Analytics</p>
+                      <a 
+                        href="https://drive.google.com/file/d/1rXJ4slMeGQQ2OqMZLr93jnLft1oTJFEW/view?usp=sharing" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-blue-600 hover:text-blue-800 text-xs font-medium"
+                      >
+                        Learn More
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {!analyticsComplete && (
-              <button
-                onClick={handleCompleteAnalytics}
-                className="flex items-center px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition-colors"
-              >
-                <CheckCircle className="h-5 w-5 mr-2" />
-                Complete Analytics Review
-              </button>
-            )}
+            {/* Shipment Form */}
+            <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
+              <h4 className="text-lg font-semibold text-gray-900 mb-6 flex items-center">
+                <FileText className="h-5 w-5 mr-2" />
+                Enter Shipping Details
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Contact Name</label>
+                  <input
+                    type="text"
+                    placeholder="Enter contact name"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                  <input
+                    type="text"
+                    placeholder="Enter company name"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Shipping Address</label>
+                  <textarea
+                    rows={3}
+                    placeholder="Enter complete shipping address"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+              </div>
+              <div className="flex items-center justify-end">
+                <button className="flex items-center px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition-colors">
+                  <FileText className="h-4 w-4 mr-2" />
+                  Ship Device
+                </button>
+              </div>
+            </div>
+
+            {/* Resources Section */}
+            <div className="bg-gray-50 rounded-lg border border-gray-200 p-6">
+              <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                <FileText className="h-5 w-5 mr-2" />
+                Resources
+              </h4>
+              <div className="space-y-3">
+                <a 
+                  href="https://www.compscience.com/portal/?fileId=3424#" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-4 bg-white rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors group"
+                >
+                  <div className="flex items-center">
+                    <BarChart3 className="h-5 w-5 text-blue-600 mr-3" />
+                    <div>
+                      <div className="font-medium text-gray-900 group-hover:text-blue-900">Learn More about ASA for Construction</div>
+                      <div className="text-sm text-gray-600">Comprehensive resources and documentation</div>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-gray-400 group-hover:text-blue-600" />
+                </a>
+              </div>
+            </div>
           </div>
         )}
 
